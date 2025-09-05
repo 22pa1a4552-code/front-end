@@ -3,11 +3,15 @@ import "./styles.css";
 
 function App() {
   const [messages, setMessages] = useState([
-    { role: "assistant", text: "Hi 👋 — I can answer construction-related questions. Ask me about materials, design, estimation, or safety." }
+    {
+      role: "assistant",
+      text: "Hi 👋 — I can answer construction-related questions. Ask me about materials, design, estimation, or safety."
+    }
   ]);
   const [input, setInput] = useState("");
   const messagesEndRef = useRef(null);
 
+  // Scroll to bottom whenever messages update
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -20,7 +24,10 @@ function App() {
     setInput("");
 
     try {
-      const res = await fetch("http://localhost:5000/api/chat", {
+      // Use environment variable for backend URL
+      const API_URL = process.env.REACT_APP_API_URL || "https://backend-4-eazp.onrender.com";
+
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input })
